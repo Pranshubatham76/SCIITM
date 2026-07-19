@@ -1,0 +1,43 @@
+# Combining commands and files
+-------------------------------
+
+1. command1; command2; command3; ---> Each command will be executed one after other ----> Another way to write this command is (command1; command2; command3;)---> this run the commands inside subshell and return the response to the main shell.
+2. command1 && command2 ---> command2 will be executed only if command1 succeeds (AND Operator)
+3. command1 || command2 ---> command2 will not be executed if command1 succeeds  (OR Operator)
+
+- echo $BASH_SUBSHELL : this is used for checking on which level we are executing commands.
+   ! ex: 0 means no subshell is running
+   ! ex: 1 means 1 subshell is running
+
+
+# File descriptors
+-------------------
+
+1. stdin(0): It takes the content coming from keyboard
+2. stdout(1) and sterr(2): both point to monitor and it return the result of the executed text send through stdin.
+
+
+- command > file1 : Content of file1 will be overwritten or new file1 will be created if it does not exist. stdout goes into file1 and stderr shows on monitor.
+- command >> file1: content will be appended to file1 or file1 created if it not exist.
+- hwinfo
+- wc is used for count. 
+   ! wc -l : used to count only lines.
+
+# Redirections
+===============
+
+- command 2> file1: Content of file1 will be overwritten. New file1 will be created if it does not exit. 2 wants to say that it write the error message in file1 and stdout on screen.
+- command > file1 2> file2: In this stdout write in file1 and stderr write in file2. Content will be overwritten of both file.
+- command < file1
+- command > file1 2>&1: stderr and stdout goes into same file name file1. In this there is no overwritten happen.
+- command1 | command2: stdout of command1 point to stdin of command2.
+   ! ls /usr/bin | wc -l --> First it list down /usr/bin give some content then next command give the count of that content.
+
+- command1 | command2 > file1: stdout of command1 is act as a stdin of command2 and stdout of command2 it written in file1 and stderr of command2 is on screen.
+- ls -R : recursive listing
+- command1 | tee file1 : In this stdout of command1 is act as a stdin of tee command and this `tee` command split the stdout into two one is store in file1 and replica of this shows on screen.
+
+- command1 | tee file1 file2 : stdout is written on both files, stderr is shown on monitor.
+
+- diff <filename1> <filename2> ... : this cmd help to check is files are identical or different.
+

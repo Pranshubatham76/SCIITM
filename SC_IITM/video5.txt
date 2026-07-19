@@ -1,0 +1,61 @@
+# Command Line editors : Working with text files in the terminal
+----------------------
+
+1:00 - 6:30
+
+# Features
+-----------
+- scrolling, view modes, current position in file
+- navigation(character, word, line, pattern)
+- insert, replace, delete
+- cut-copy-paste
+- search-replace
+- language-aware syntax highlighting
+- key-maps, init scritps, macros
+- plugins
+
+- echo: This is used for display a line of text or a variable's value on the terminal or CLI. It is used for printing messages, debugging, or displaying the contents of variables in scripts.
+    ! Ex: echo Hello,world ---> display Hello,world
+    ! Ex: echo $HOME might display the path to the home directory
+    ! Note: This is also used to writing/appending scripts/text inside file.
+        ! Ex: echo "Hello" > text.txt ---> writing
+        ! Ex: echo "Hello2" >> text.txt --> appending
+
+
+# Using ed editor
+------------------
+
+ed editor commands : https://www.cheat-sheets.org/saved-copy/ed.text.editor.cheat.sheet.pdf
+ed editor commands : https://t-dose.org/2023/schedule/workshop-editor-ed/slide.pdf
+- ed <name of file>.txt 
+   **return**
+  ! number of bytes it contain like 166 or 177
+  ! press P and enter give *
+  ! press l return first line of fine
+  ! press $ return last line of file
+  ! press ,p return whole content of file -- p for printing
+  ! press q to exit
+  ! press 2,3p return second and third line of file
+  ! for searching value we write /<content>/
+  ! after pressing l and then enter we get first line and if we press + or - then we can go next and previous line respectively.
+  ! press a is for appending text after that you need to enter text and then enter and for exiting you need to press `.` .
+  ! for updating text from the particular line. We need to follow some steps :
+         - press line number, enter
+         - s/text want to edit/text which you want to write, enter
+
+  ! for joining two line : <line number from which you want to join>,<line number which you want to join>j ---> 3,4j
+  ! for moving particular line: m<position on which you want to join>
+  ! u use for undo command
+
+
+- f: show name of file being edited
+- p: print the current line
+- a: append at the current line
+- c: change line
+- d: delete the current line
+- i: insert line at the current position
+- j: join lines
+- s: search for regex pattern
+- m: move current line to position
+- u: undo latest change
+

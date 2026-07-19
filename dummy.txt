@@ -1,0 +1,5 @@
+1. I need to select all .txt files 
+2. then use mv command 
+
+mv *.txt level1
+

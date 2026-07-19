@@ -1,0 +1,122 @@
+# Command Line Environment
+--------------------------
+
+- pwd : present working directory
+- cd : for changing the directory
+- ls : list all the files/folder in the current directory
+- ps : for knowing in which shell you are working
+- uname : for knowing which OS
+- clear or ctrl+L  : for clearing the screen
+- exit or ctrl+D: for existing the shell
+- cd - : it push back into previous directory
+- user@machine:~$ : command prompt..ex: hp@DESKTOP-TRRVGTG:~$
+
+# Anatomy of command prompt 
+----------------------------
+
+user@machine:~$ ls -a
+
+- user : tells username
+- machine : tells who is host
+- ~ : it tells the path where command prompt is executed
+- $ : it indicate after this you can write your prompt
+- ls : command which list all the file/folder present in the current working directory
+- -a: it gives some options
+
+# Commands
+----------
+
+- ls -a : it list all the files/folders present in the current working directory along with hidden files(usually starts with .<filename>)
+- ls -l : it list all the files/folders present in the current working directory but in different format called long listing format.
+- man <name of the command> : it provides the documentation/manual_page of that particular command to provide help.
+
+# man page sections
+--------------------
+
+Section    Types of pages
+
+1     Executable programs or shell Commands
+2     System calls provided by kernal
+3     Library calls
+4     Special files usually found in /dev
+5     file formats and conventions
+6     games
+7     Misellaneous: macro packages, convestions
+8     System administration Commands
+9     Kernal routines
+
+# How to use the man page section while prompting
+-------------------------------------------------
+
+- hp@DESKTOP-TRRVGTG:~$ man 1 ls
+
+# File System
+--------------
+
+- / : it tells the root of the file system
+- / : it also the delimeter for the sub-directories
+- . : it tell current directory --> cd . : it'll not do anything because you fallback to current directory
+- .. : it tell parent directory ---> cd .. : it'll make you one level up means going from child directory to parent directory.
+- ~ : it push to home directory
+
+Note: Path for tranversal can be absolute or relative
+
+Question: what these both command do cd ./.. or cd .//.. ? This makes you one level up from child to parent directory.
+Question: why cd /<name of the directory> gives error?
+Question: why /<name of the directory> raise an error?
+Question: what is mean by these two things lrwxrwxrwx   1 root root       7 Apr 22  2024 bin -> usr/bin  OR drwxr-xr-x   2 root root    4096 Feb 26  2024 bin.usr-is-merged OR brw-rw---- l root disk   8, 0 Nov 22 14: 15 sda OR crw-rw----- 1 root disk or crw-rw----+ 2 root cdrom ?
+
+# File System hirerachy 
+------------------------
+
+- /bin : Essential command binaries 
+- /boot : Static files of the boot loader ---> execute when system starts
+- /dev : device files
+- /etc : Host specific system configuration
+- /lib : Essential shared libraries and kernel devices
+- /media : Mount points for removable devices
+- /mnt : Mount points
+- /opt : Add on application software packages
+- /run : Data relevant to running processes
+- /sbin : Essential system binaries
+- /srv : Data for services like HTTP , FTP services
+- /tmp : Temporary files --> every user will have permission to write files into this folder and after the re-booting such files cleaned-up in many systems.
+- /usr : Secondary hirerachy ---> shareable
+- /var : Variable data like log files
+
+# /usr hirerachy
+-----------------
+
+- /usr/bin : User Commands
+- /usr/lib : libraries
+- /usr/local : Local hirerachy
+- /usr/sbin : Non-vital system binaries
+- /usr/share : Architecture dependent data
+- /usr/include : Header files included by C programs
+- /usr/src : Source code
+
+# /var hirerachy
+-----------------
+
+- /var/cache : application cache data
+- /var/lib : variable state information
+- /var/local : variable data for /usr/local
+- /var/lock : lock files
+- /var/log : log files and directories
+- /var/run : data relevant to running processes
+- /var/tmp : temporary files preserved between reboots
+
+NOTE:
+
+            sharable     Unsharable
+
+static    /user, /opt       /etc, /boot
+
+variable  /var/mail         /var/run, /var/lock
+ 
+
+- Sharable files are those files which can be shared across systems to scale the system or distribute the load along multiple system.
+- Unsharable files are those which can't be share across systems.
+- static files are those in which we can't share anything and they are not override.
+- variable files are those which can be overrwrite by others.
+

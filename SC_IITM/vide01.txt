@@ -1,0 +1,32 @@
+# Why Virtual Machine?
+- If your laptop came with pre-installed with Windows OS.
+- If you do not wish to remove existing OS
+- If your BIOS or UEFI(Unified Extensible Firmware Interface) does not allow other OS to boot.
+
+# What is BIOS?
+
+BIOS (Basic Input/Output System) is firmware on your computer's motherboard that acts as the first software to run when you power it on, initializing hardware, running diagnostics (POST), and loading the operating system, essentially bridging hardware and software. It manages essential functions like starting up, controlling basic devices (keyboard, monitor), and allows for hardware configuration through its setup utility.  
+
+• Initialization: Checks and configures essential hardware components (CPU, RAM, drives) during startup.
+
+• POST (Power-On Self-Test): Runs tests to ensure all hardware is working correctly before loading the OS.
+
+• Bootstrapping: Locates and loads the operating system (like Windows or macOS) from a storage device into RAM. 
+
+• Hardware Control: Provides basic drivers for devices like keyboards and monitors to communicate with the OS. 
+
+• Setup Utility: Allows users to change boot order, manage security, and adjust system settings.  
+
+Where it's Stored: 
+
+• Originally in ROM (Read-Only Memory), but now typically on flash memory on the motherboard for easier updates.
+
+Modern Evolution: 
+
+• Newer systems often use UEFI (Unified Extensible Firmware Interface) as a more advanced replacement for traditional BIOS, though the core boot function remains similar. [8]  
+
+
+# What is ISO image?
+
+An ISO image is a single digital file containing an exact, uncompressed copy of an entire optical disc (like a CD, DVD, or Blu-ray), preserving its file structure and data exactly as if it were the physical disc itself. Also called an ISO file, it's named after the ISO 9660 file system standard used for such media, allowing for easy archiving, sharing, or burning identical copies of discs, or installing operating systems like Windows or Linux virtually. 
+

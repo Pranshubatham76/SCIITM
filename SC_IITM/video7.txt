@@ -1,0 +1,77 @@
+NETWORKING COMMAND & SSH
+=========================
+
+- We have two types of network: IPv4 and IPv6
+- IPv4: 
+    ! localhost : 127.0.0.0/8
+    ! private network: contain three class of IP address 
+            ClassA(10.0.0.0/8), 
+            ClassB(172.16.0./12), 
+            Class C(192.168.0.0/16)
+
+    ! public network
+
+# Ways to gain remote access
+-----------------------------  
+
+- VPN access
+- ssh tunneling
+- Remote desktop: x2go, rdp, pcoip
+- Desktop over browser: Apache Guacomole
+- Commercial, over internet: Teamviewer, AnyDesk, Zoho assist, etc...
+
+# Important ports
+-----------------
+
+- 21 ftp file transfer
+- 22 ssh secure shell
+- 25 smtp Simple Mail Transfer Protocol
+- 80 http Hypertext Transfer Protocol
+- 443 https Secure Hypertext Transfer Protocol
+- 631 cups Common Unix Printing System
+- 3306 mysql MQSQL database
+
+Ports basically is a way so you can connect to that system virtually whose port you are using.
+
+# Firewall
+-----------
+- ports open on my machine
+- ports needed to be accessed on remote machine
+- network routing over the port
+- firewall control at each hop
+
+# How to protect a server
+==========================
+System <---> web application filter(waf) <---> network firewall <--> anonymous users
+
+# SELinux
+---------
+
+- Security Enhanced Linux mode availiable on Ubuntu too, apart from server grade flavors like CentOS, Fedora, RHEL, SuSE Linux, etc..
+- Additional layer of access control on files to services
+- provide RBAC facility
+- process sandboxing, least privilege access for subjects
+- cheking is SELinux is activate or not using ls -lZ and ps -eZ 
+- RBAC items: user(unconfined_u), role(object_r), type(user_home_t), level(sO)
+- Modes: disables, enforcing, permissive
+- Tools: semanage, restorecon : help you in managing the perimission of directories and services once the sc linux has been enabled.
+- Note: SELinux is recommended for all publicaly visible servers.
+
+
+
+# Network Tools
+---------------
+
+- ping : To see if the remote machine is up
+- traceroute: Diagnostics the hop timings to the remote machine
+- nslookup: Ask for conversion of IP address to name
+- dig: DNS lookup utility
+- netstat: print network connections
+- mxtoolbox.com: For help with accessiblity from public network
+- nmap: Network port scanner
+- wireshark: network protocol analyzer
+- whois lookup: Who owns which domain name
+- ifconfig: 
+- ssh: 
+
+

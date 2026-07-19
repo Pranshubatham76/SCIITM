@@ -1,0 +1,121 @@
+1. ls
+   ! List information about the files(current directory by default).
+   ! We can list information of other directory or folder by passing them as an argument. E.g. : ls <name of the folder> --> ls hackathon
+   ! We can pass some arguments with this like -a, -l, -c, etc..
+   ! With the help of this we can get the long and short forms of options.
+   ! We can pass the argument in any order with ls this is not happening with other commands. In some commands arguments are passed immediately after the command name.
+   Ex: ls hackathon -ldi or ls -ldi hackathon or ls -l hackathon -di
+   Ex: ls -l level1 --> it tell look into the level1 folder and list all the files in it and use the long listing format
+
+
+# Commands for files
+
+1. less : This gives the content of the file line by line. --> less <name of the file> --> less level1.txt
+2. wc :  This is used to count the number of lines, words, and characters in a file. --> wc <name of the file> --> wc level1.txt
+         
+3. head : This is used to show the first 10 lines of a file. --> head <name of the file> --> head level1.txt 
+          ! We can adjust the number of lines to be shown by using -n option. --> head -n <number of lines> <name of the file> --> head -n 5 level1.txt
+4. tail : This is used to show the last 10 lines of a file. --> tail <name of the file> --> tail level1.txt
+          ! We can adjust the number of lines to be shown by using -n option. --> tail -n <number of lines> <name of the file> --> tail -n 5 level1.txt
+5. cat : This is used to show the content of a file. --> cat <name of the file> --> cat level1.txt
+        ! There is an disadvantage of 'cat' command. It is not efficient to use 'cat' command when the file is too large because you can't leave the terminal once it start fetching the file content. Besides, you can't go backandforth in the file and not look the content page by page.
+        ! 'less' command is more efficient than 'cat' command.
+6. more : This is used to show the content of a file line by line. --> more <name of the file> --> more level1.txt
+          ! We can adjust the number of lines to be shown by using -n option. --> more -n <number of lines> <name of the file> --> more -n 5 level1.txt
+7. which : This is used to find the path of a command. --> which <name of the command> --> which cat  
+8. whatis : This is used to find the description of a command. --> whatis <name of the command> --> whatis cat 
+9. whereis : This is used to find the path of a file. --> whereis <name of the file> --> whereis level1.txt 
+10. find : This is used to find the path of a file. --> find <name of the file> --> find level1.txt 
+11. grep : This is used to search for a string/pattern in a file. --> grep <string> <name of the file> --> grep "hello" level1.txt 
+12. apropos: This is used when you know what you want to do (e.g., "copy a file") but don't remember the exact command. So it will search for the command and return the list of commands that are related to the command you are looking for. --> apropos <string> --> apropos cat 
+13. info : This is used to show the manual of a command. --> info <name of the command> --> info cat 
+14. help: This is used to show the manual of a command. --> help <name of the command> --> help cat 
+15. type: This is used to show the type of a command. --> type <name of the command> --> type cat 
+16. who: show who is logged on system
+17. stat <name of a file> : this give detailed overview of the file like size, access permissions, modified, etc..
+18. df -h : this is for disk space check where `h` is for human readable format.
+19. du -sh /<name of the dir> : this is for directory size checking, `s` is for summary, `h` is for human readable format.
+
+Note : apropos is a symbolic link to whatis means that it is a link to whatis command meaning it is a shortcut to whatis command. So, it work same but it give different output.
+
+! alias : This is used to create an alias for a command. --> alias <name of the alias>="<command>" --> alias ll="ls -l"
+! unalias : This is used to remove an alias. --> unalias <name of the alias> --> unalias ll
+
+Note: We can remove directory using 'rmdir' command only when the directory is empty.--> rmdir <name of the directory> --> rmdir demo
+
+! rm -r <name of the directory> --> rm -r demo : This is used to remove a directory and the files in it recursively.
+
+Note: Some command assumed recursion some not. --> 27:38 - 29:00
+
+
+# Links
+--------
+
+1. Symbolic Links (Soft Links) -> "The Shortcut"
+   - What it is: A pointer to another file path. Like a Windows Desktop Shortcut.
+   - Behavior: If you delete the original file, the link becomes BROKEN.
+   - Note : 'ln' is use to make an links and '-s' argument denotes symbolic link.
+   - Command: ln -s <original_file> <link_name> : Original file called source and link name called destination.
+   - Example: ln -s file1.txt link1.txt : This will create a symbolic link named 'link1.txt' to the file 'file1.txt'.
+   - Note : We can make a symbolic link to a directory also. --> ln -s <original_directory> <link_name> --> ln -s demo link_demo
+   - Representation: In terminal it show like this : destination --> source : link1.txt --> file1.txt : lrwxrwxrwx 1 user group 9 Jan 1 12:00 link1.txt -> file1.txt
+   - Note: If any file/directory is symbolic link to another file/directory then it have always different inode number. It may different or same. But it have same data.
+
+A soft link (or symbolic link) is a special type of file that refers to another file or directory by its path.
+
+Understanding Inodes
+=====================
+An inode is a data structure on a filesystem that stores information about a file or directory (except its name or data).
+permissions of hard links and soft linksss..can we modify the permissions of soft linkss
+
+Inode Information Includes:
+1. File Type
+2. Permissions
+3. Owner
+4. Group
+5. Size
+6. Timestamps
+7. Location of Data blocks
+
+
+
+2. Hard Links -> "The Mirror Image"
+
+   - What it is: A second name for the exact same data on the disk. Two doors to the same house.
+   - Behavior: If you delete the original file, the data is STILL ACCESSIBLE via the hard link.
+   - Command: ln <original_file> <link_name> (No -s flag)
+   - Note: Cannot link directories or cross partitions.
+   - Representation: In terminal it show like this : destination --> source : link1.txt --> file1.txt : lrwxrwxrwx 1 user group 9 Jan 1 12:00 link1.txt -> file1.txt
+   - Note: If any file/directory is hard link to another file/directory then it have always same inode number. It may different or same. But it have same data.
+
+Summary Table:
+| Feature | Symbolic Link | Hard Link |
+| :--- | :--- | :--- |
+| Deleting Original | Link Breaks | Link Works (Data Safe) |
+| Command | ln -s | ln |
+| Directories | Yes | No |
+
+
+# File sizes
+-------------
+
+-> 33:18 - 33:58
+
+1. ls -s : This is used to show the size of a file. --> ls -s <name of the file> --> ls -s level1.txt 
+2. stat: This is used to show the size of a file. --> stat <name of the file> --> stat level1.txt 
+3. du: This is used to show the size of a file. --> du <name of the file> --> du level1.txt 
+4. Role of block size
+5. df: This is used to show the size of a file. --> df <name of the file> --> df level1.txt 
+
+# In-memory filesystems
+-------------------------
+- Not exist in hard disk, exist in memory
+- Not play with these files   
+1. /proc
+2. /sys
+
+
+- these file are not in your hard disk this is exists in memory. Basicall, these are the data structures availiable for users to know more about the thier system.
+
+- proc system  is an older system from kernal2.6 onwards has been used. However, even now the infromation about the various processes that are running is still stored in these proc directly itself.
+

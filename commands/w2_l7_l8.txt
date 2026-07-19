@@ -1,0 +1,73 @@
+# Commands & Files
+===================
+
+- echo $BASH_SUBSHELL : this is used for checking on which level of execution we are.
+
+! echo $BASH_SUBSHELL : 0 -- means we are at 0th level
+! (echo $BASH_SUBSHELL) : 1 -- means we are at 1st level
+
+Note: As soon as we increase the braces then level increases. These levels are subshells so commands are execute 
+
+! (ls l; cd ..; (echo $BASH_SUBSHELL)) : 2
+
+# File descriptors
+==================
+
+1. command > file1 : Content of file1 will be overwritten or new file1 will be created if it does not exist. stdout goes into file1 and stderr shows on monitor.
+
+ex:
+
+- ls -l /usr/bin
+- ls -l /usr/bin > cmd_files : it send output to cmd_files which contain long listing format of each file and folder.
+
+- ls -l /blah > cmd_files 
+  ! ls: cannot access '/blah': No such file or directory
+  ! error is shown on monitor
+  ! cmd_files is overwritten so when you do either cat or less it'll print nothing.
+
+
+Note: Greater than symbol is also be used to create files and allow to put content through keyboard.
+
+Ex:
+
+- cat > demo
+  ! cat cmd is supposed to receive the input from a file is listed on the cmd line. But we did not specify any file, if you did not specify any file on the cmd line for the cat cmd to read the content then it would read that content from the keyboard, which means it's reading from the standard-in.
+
+  ! after running this cmd, cmd prompt is empty and cursor start blinking and wait for writing some content after that it'll put that into demo file.
+
+Note: if we type only `cat` cmd then it take input from the keyboard and display output on monitor.
+
+2. command >> file1: content will be appended to file1 or file1 created if it not exist.
+
+Ex:
+
+-  date >> demo2
+- ls -l /usr/bin >> demo2
+- ls -l >> demo2
+
+After all these cmd when you do either less or cat you'll see content is appended not overwritten.
+
+cat >> file1 : work same as previous one, it take input from keyboard and display output on monitor and append the content into the file1.
+
+# Redirections
+===============
+
+- command 2> file1: Content of file1 will be overwritten. New file1 will be created if it does not exit. `2` wants to say that it write the error message in file1 and stdout on screen.
+
+- command > file1 2> file2 : std output is in file1 and std error is in file2.
+
+- command < file1 : this means, we need to read the content from the file1.
+
+Ex: wc < error.txt : this gives word count of error.txt file.
+
+- command1 | command2 : cmd1 takes stdin and pass stdout to command2 as an stdin and stdout shows on monitor, and stderr is on monitor also.
+
+ex: ls /usr/bin | wc -l : it list down /usr/bin then pass that content to second cmd and that'll give word count.
+
+- command1 | command2 > file1 : cmd1 takes stdin and pass stdout to command2 as an stdin and stdout write in file1, and stderr is on monitor.
+
+ex:
+ls /usr/bin | cd /blah > output.txt 2> error.txt
+
+
+

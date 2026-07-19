@@ -1,0 +1,100 @@
+pwd - This tell in which directory you are.
+ls - list of all files exists in the current directory
+  ! with ls we can pass some arguments.
+  ! ls <arguments>
+
+
+# How to change or add permission to the file or folder?
+========================================================
+
+Permissions:
+
+7 - rwx
+6 - rw-
+5 - r-x
+4 - r--
+1 - x--
+
+
+symbols :
+
+u: users
+g: group
+o: others
+
++ : for adding
+- : for Removing
+
+--> Permission in long listing :  user permission group permission others permission 
+
+# Removing/adding permissions
+
+drwxr-xr-x 2 pranshu pranshu 4096 Jun 10 05:22 level2
+ ! Initially folder level1 have following permissions:
+       1. rwx : for user
+       2. r-x : for group
+       3. r-x : for others
+
+
+- chmod g-r level2 : remove the read permission from group.
+result : drwx--xr-x 2 pranshu pranshu 4096 Jun 10 05:22 level2
+
+Note: if you try to remove the same permission which you remove earlier then it not raise any error.
+
+- chmod g+r level2 : add the read permission in group.
+result : drwxr-xr-x 2 pranshu pranshu 4096 Jun 10 05:22 level2
+
+Note: You can add multiple permission at single time using the numerical value.
+
+Example:
+
+- Remove all permissions 
+
+pranshu@PranshuBatham:~$ chmod o-r level2
+pranshu@PranshuBatham:~$ chmod o-w level2
+pranshu@PranshuBatham:~$ chmod o-x level2
+pranshu@PranshuBatham:~$ chmod u-x level2
+pranshu@PranshuBatham:~$ chmod u-r level2
+pranshu@PranshuBatham:~$ chmod u-w level2
+pranshu@PranshuBatham:~$ chmod g-w level2
+pranshu@PranshuBatham:~$ chmod g-r level2
+pranshu@PranshuBatham:~$ chmod g-x level2
+
+- add multiple Permissions
+
+! chmod 757 level2  : 7 - permission for user - rwx
+                      5 - permission for group - r-x
+                      7 - permission for others - rwx
+
+result : drwxr-xrwx 2 pranshu pranshu 4096 Jun 10 05:22 level2
+
+
+# How to create an alias?
+
+alias rm="rm-i"
+
+# Understanding hardlinks
+==========================
+
+ls -li : used to see inode number with long listing
+- 10435 drwxr-xrwx 2 pranshu pranshu 4096 Jun 10 05:22 level2
+     ! 10435 is the inode number
+
+- When you move into level2 folder and type `ls -lia` then you can see there is an directory (.) whose inode number is same as level2 folder.
+- As the number of sub-directories increases, hard link also increases.
+
+Example:
+
+- pranshu@PranshuBatham:~/level2$ mkdir demo
+- cd .. (move to parent directory)
+- ls -lia
+   ! 10435 drwxr-xrwx  3 pranshu pranshu  4096 Jun 10 05:44 level2
+   ! Note hardlink increase from 2 to 3
+
+pranshu@PranshuBatham:~$ cd level2
+pranshu@PranshuBatham:~/level2$ ls -lia
+   ! Same inode: 10435 drwxr-xrwx  3 pranshu pranshu 4096 Jun 10 05:44 . 
+
+pranshu@PranshuBatham:~/level2$ cd demo
+pranshu@PranshuBatham:~/level2/demo$ ls -lia
+   ! Same inode: 10435 drwxr-xrwx 3 pranshu pranshu 4096 Jun 10 05:44 ..

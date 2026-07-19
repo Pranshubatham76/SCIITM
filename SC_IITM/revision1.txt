@@ -1,0 +1,22 @@
+- cd .. : change directory by 1.
+- cd /. : change directory by 1.
+- cd ./.. : change directory by 1.
+- ls -l: give long-list format. 
+
+- drwxrwxrwx 1 pranshu pranshu 4096 Mar 14 18:50 SC_IITM
+  ! d: denotes directory
+  ! rwx: owner
+  ! rwx: group
+  ! rwx: others
+  ! 1: denotes hardlinks
+
+
+
+# Permission
+-------------
+
+- rwx: 7
+- rw- : 6
+- r-x: 5
+- r-- : 4
+- x--: 1

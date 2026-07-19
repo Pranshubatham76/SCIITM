@@ -1,0 +1,94 @@
+# Working with ed
+==================
+
+- Writing into the file using `echo`
+pranshu@PranshuBatham:~$ echo "line1 hello world" > test.txt
+pranshu@PranshuBatham:~$ echo "line2 welcome to the line editor" > test.txt
+pranshu@PranshuBatham:~$ echo "line3 ed is perhaps the oldest editor out ther" > test.txt
+pranshu@PranshuBatham:~$ echo "line4 end of file" > test.txt
+
+- enter into ed editor
+  ! ed <name of the file> : it will give show the size of the file in bytes indicates you're in.
+  ! press P, you'll see * which act as prompt.
+
+- q: for existing
+- 1 : for first line
+   ! *1
+   !line1 hello world
+
+- $ for last line
+   !*$
+   !line4 end of file
+
+- ;p is the command which give the from the current line to the end of the content.
+
+*;p
+line2 welcome to the line editor
+line3 ed is perhaps the oldest editor out ther
+line4 end of file
+
+Printing content from the second line till end.
+
+-%p is also another command for printing whole contents
+- . is used for chcking current line
+
+# How to read an output and save to files
+
+- r !date : it read the date
+- ,p : Now you can see whole file content display with the date too but this is not save.
+- w : for writing into the file
+
+
+# How to delete current line
+- 2 : you goes to second line
+- . : confirms your current Line
+- .d : this delete your current Line but not saved : No output get
+- w: for saving 
+- %p : all content
+
+line1 hello world
+line3 ed is perhaps the oldest editor out ther
+line4 end of file
+Fri Jun 12 07:19:09 UTC 2026
+
+# how to append content in the current line or choosen line
+
+- choose a line first, after which you want to append
+-a: After running this command it'll blink an cursor to wait to enter your content.
+- . (then enter) : this command tell ed you're finish writing
+- %p : to get full content
+line1 hello world
+appended this line after the first line
+line3 ed is perhaps the oldest editor out ther
+line4 end of file
+Fri Jun 12 07:19:09 UTC 2026
+
+- w: to save
+
+# Editing the content of the desired line
+
+- choose a line whose content you want to edit
+- s/appended/Appended/
+    ! the append is write for searching, start with / and endswith /
+    ! second one is the edit part, replace part.
+
+from : appended this line after the first line
+
+to : Appended this line after the first line
+
+- w : To save
+
+# Moving all line in a side by putting somethings in a bit
+
+- %s/\(.*\)/PREFIX \1/
+- %p
+PREFIX line1 hello world
+PREFIX Appended this line after the first line
+PREFIX line3 ed is perhaps the oldest editor out ther
+PREFIX line4 end of file
+PREFIX Fri Jun 12 07:19:09 
+
+
+- 3,5s/PREFIX/prefix/ : it modify the PREFIX of 3,4, and 5 line to prefix
+
+

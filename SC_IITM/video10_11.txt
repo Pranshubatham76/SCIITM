@@ -1,0 +1,201 @@
+# Software management
+----------------------
+
+- Package management system
+
+# Need for a Package manager
+----------------------------
+
+- Tools for installing, updating, removing, manging Software
+- Install new/updated software across network
+- Package - file look up, both ways
+- Database of Packages on the system including versions
+- Dependency checking
+- Signature verfication Tools
+- Tools for building packages
+
+# Types of packages
+--------------------
+
+1. RPM
+   ! Redhat ---> CentOS, Fedora, Oracle linux
+   ! SUSE Enterprise linux ---> openSUSE
+2. DEB
+   ! Debian ---> Ubuntu(--> Mint), Knoppix
+
+
+- lsb_release -a: Used for checking the which OS is runnning on your system.
+
+#  Architecture
+----------------
+
+Linux have varities of architecture.
+- amd64 | x86_64 : for 64bit hardwares
+- i386 | x86 : for 32bit hardwares
+- arm (RISC5 Sakthi) : this architecture is popularly used by mobile phones
+- ppc64el | OpenPOWER
+- all | noarch |src (not tied to any architecture) : Sometimes packages comes, which is not tied to any particular architecture because they may be a source code are just pieces of files that are coming as bundle so they denoted with this.
+
+
+- uname -a : for checking which kernal is running in your system.
+! Linux PranshuBatham 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+  ! version : 6.6.87.2
+  ! architecture : x86_64 (64bit hardwares)
+
+# Tools
+--------
+Packages Types
+
+1. RPM
+   ! yum(Yellowing updater modifier) 
+        ! rpm(Rred hat package manager)
+        ! dnf(Dandified YUM)
+2. Debian
+   ! synaptic
+                 ! apt(advance packae tool)  
+                    ! dpkg
+                      ! dpkg-deb
+   ! aptitute
+
+# package maangement in Ubuntu using api
+========================================
+
+# Inquiring packages db
+------------------------
+
+- Search packages for a keyword: apt-cache search `keyword(package name you want to search)` 
+- List of all packages installed in system: apt-cache pkgnames
+   ! apt-cache pkgnames nm : this search for packages starts with nm.
+- display packages records of a package: apt-cache show -a package
+
+
+# Package names
+---------------
+
+- RPM: package-version-release.architecture.rpm 
+- DEB: package_version-revision_architecture.deb ---> nmap_7.80+dfsgl-2build1_amd64.deb
+
+
+# Package priorties
+-------------------
+
+- required: essential to proper functioning of the system
+- important: provides functionality that enables the system to run well
+- standard: include in a standard system installation
+- optional: can omit if you do not have enough storage
+- extra: could conflict with packages with higher priority, has specialized requirements, install only if needed.
+
+Ex: apt-cache show wget
+
+Package: wget
+"Architecture: amd64"
+Version: 1.21.4-1ubuntu4.1
+Multi-Arch: foreign
+"Priority: standard"
+"Section: web" # Section in which ubuntu packages come.
+Origin: Ubuntu
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Noël Köthe <noel@debian.org>
+Bugs: https://bugs.launchpad.net/ubuntu/+filebug
+Installed-Size: 916
+Depends: libc6 (>= 2.38), libidn2-0 (>= 0.6), libpcre2-8-0 (>= 10.22), libpsl5t64 (>= 0.16.0), libssl3t64 (>= 3.0.0), libuuid1 (>= 2.16), zlib1g (>= 1:1.1.4)
+Recommends: ca-certificates
+Conflicts: wget-ssl
+"Filename: pool/main/w/wget/wget_1.21.4-1ubuntu4.1_amd64.deb"
+Size: 333628
+MD5sum: 4557c6eabb65cfc5e3885a8422cd2d5a
+SHA1: 15f6b668d6ca3bbcc4324413449623549433c424
+SHA256: 387c82d5a8a31cd2ea4e9bdb85fce07a8eeeb5dfaebb971b2839a80348f2eb26
+SHA512: af84fb4777e087fcbe82ec984d37b82fcb0fdb8d9858b06dc7b7baa1bdfa12d6dcb18ffaeb910431f4546c436e91e94210cceeaaf7cbb9c1f9bb77a2e7c51ef9
+Homepage: https://www.gnu.org/software/wget/
+
+# Package sections
+===================
+
+https://packages.ubuntu.com/focal
+
+focal packages comes under many categories like :
+
+- admistration utilities
+- web servers
+- communication programs
+- databases
+- universe/net
+etc...
+
+
+# How to know is package install is authenticated or not?
+----------------------------------------------------------
+
+- Use Checksums
+    ! md5sum(128bit)
+    ! SHA1(160bit)
+    ! SHA256(256bit)
+
+
+- <Checksums>sum <name of file/package, whose authenticity you want to check>
+   ! sha1sum file1.txt
+   ! sha256sum file2.txt
+   ! md5sum file3.txt
+
+-rw-r--r-- 1 pranshu pranshu    31 Jun 27 13:42 check_Sum.txt
+-rw-r--r-- 1 pranshu pranshu    31 Jun 27 13:42 check_Sum2.txt
+
+Above files are identical in terms of size. But when run the checksum on this then their code are very different.
+- md5sum check_Sum.txt
+   ! 14a87ce7ceab56545353361f1962b9ac(128bit)  check_Sum.txt
+
+- md5sum check_Sum2.txt
+  ! efe3aba34874f47ff2c783bab590ddc7(128bit)  check_Sum2.txt
+
+# Who can install the pacakges into the linux OS system? Adminstrators
+=======================================================================
+
+- To install the softwares updates or new softwares into the system, you'll need to be superuser or admistrator.
+- The superuser privileges are listed in a file called "/etc/sudoers"
+- if you not have privileges then you can't see the content of the sudoers.
+- all the logs of are stored into the /var/logs and only admistrator can see it.
+- for this use need to give `sudo` command before writing any command then need to enter your password.
+
+- Only sudoers(adminstrators) can install/upgrade/remove pkg. --> /etc/sudoers
+
+- /etc/apt : when you are installing a package, the system knows from which website these pacakges have to be downloaded for installation. 
+- file : sources.list
+- directory : sources.list.d 
+
+- sudo apt-get update
+  ! this is a command that you have to run as a superuser. when you run this command it would actually contact the pacakge management system apt-get would contact the repositories for any updates that are availiable for any of the packages, and then fetched those updates and keeps then in the cache.
+  ! And then when you want to upgrade the packages, these updates are then applied depending upon which packages are actually installed on your system.
+
+- sudo apt-get upgrade
+  ! this command is reponsible for upgrading the packages installed in your system.
+
+- sudo apt autoremove 
+  ! this command is used to remove the older packages which is depend on other packages because after upgrading their newer version is comes into the system so they remove the older version of the that package.
+  
+
+# Package management in Ubuntu using dpkg
+==========================================
+
+- this is a lower level allows for installation of the package directly when you downloaded a deb file form the internet.
+- we gonna look /var/lib/dpkg directory, here text info is availiable about various packages that are there on your system.
+Ex:
+
+arch file which contain the info about the architecture of the system
+availiable file which contains the info about the packages with it's full information.
+
+- list of all packages whose names match the pattern : dpkg -l pattern
+- list of installed files that come from packages : dpkg -L package_name
+- report the status of packages : dpkg -s package_name
+- search installed packages for a file : dpkg -S pattern
+
+
+- if we may want to search for all the packages under a particular section or package section, for this we would look up a very low-level command which is `dpkg-query`.
+- `dpkg-query` is a tool to show information about the packages listed un the dpkg database.
+
+ex: dpkg-query -W -f='${Section} ${binary:Package}\n'
+     ! -W : it stands for show the list of packages
+     ! -f : it stands for format in which we want to see.
+
+     
+ 

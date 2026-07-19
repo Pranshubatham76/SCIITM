@@ -1,0 +1,45 @@
+0 : cursor goes to bignning of the current line.
+$ : cursor goes to the end of the current line.
+:1 : goes to start/first character of the content.
+shift+ G : goes to start of the last line of the content.
+<line number> + G: goes to the start of the that line.
+  ! 3G : goes to start of the 3rd line
+
+i : enter into insert mode, after this you can insert your content.
+esc : moving out from the insert mode
+a: also for entering into insert mode
+dd : for deleting the current line on which you are. But deleted line is in buffer as a memory and we can bring it back.
+p : for pasting the deleted line
+:wq : after finish writing you can run this command so you can come out from it and save the file.
+:0 : goes to first line
+dw : for deleting the current word
+<number of words>dw : this command delete the number of words you mention in a single shot.
+x : for delete any single character. 
+:f : for knowing name of the file in which you are working
+:se nu : it shows the line number.
+Ex:
+
+  1 PREFIX line1 hello world
+  2 I am adding this content in insert mode of the VI editor. PREFIX Append    ed this line after the first line
+  3 prefix Fri Jun 12 07:19:09 UTC 2026
+  4 prefix line3 ed is perhaps the oldest editor out ther
+  5 prefix line4 end of file
+  6 I am again entering into insert mode but through pressing `a`.
+                                       
+:se nonu : show no numbers
+
+3yy : copies or yanked three lines.
+p : for pasting copied lines
+1,5s/prefix/PREFIX/ : this command changes all the prefix into PREFIX from line1 to line5.
+1,5s/prefix/PREFIX/g : this command changes all the occurences of the prefix into PREFIX from line1 to line5.
+vi -b <name of the file> : open the file into the binary mode.
+ctrl + d : scroll down half
+ctrl + u : scroll up half
+A : goes to end of the current line.
+0 : goes to start of the first line.
+wc -l <name of the file> : it give the word count that file contains
+NOTE: Whenever you see % that means whole content. 
+
+# Working with emacs editor
+============================
+

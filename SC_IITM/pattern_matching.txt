@@ -1,0 +1,15 @@
+https://github.com/NebulaTris/system-commands/blob/main/Notes/Week4.md
+
+
+- cat name.txt | grep 'S.n' : this command check those words whose first letter is S and third letter is n means start with S then some another letter followed by n.
+- cat name.txt | grep '.am' : this command check those words who have 'am' together which followed by any letter.
+- cat name.txt | grep '.am$' or cat name.txt | grep 'am\b' : this command check is the word ends with 'am' or not.
+    ! b refer to word boundary
+- cat name.txt | grep '\.' : this command find those letter who have . in front if them like : Suresh S. Khane --> .(output)
+- cat name.txt | grep '.\.' : this command find those letter who have this command find those letter who have . in front if them like : Suresh S. Khane ---> S.(output)
+- cat name.txt | grep '^N' : this command find those words who have starts with capital N.
+   ! cat name.txt | grep '^e': not gonna work
+   ! cat name.txt | grep -i '^e': case-sensitive matching give words starts with E or e.
+
+! cat name.txt | grep 'S.*[mn]' : this gives all the words or which starts with S and ends with either m or n.
+! cat name.txt | grep '\bS.*[mn]' :this also gives all the words or which starts with S and ends with either m or n but above one may contain number mix with letters.

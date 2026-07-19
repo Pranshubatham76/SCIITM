@@ -1,0 +1,112 @@
+# regex & grep : Pattern Matching
+=================================
+
+- we'll learn the `grep` command using the regular expression that confor the POSIX standard.
+
+Regular Expression
+------------------
+- regex is a pattern template to filter text
+- There are two types of regex :
+
+BRE: POSIX Basic Regular Expression engine
+ERE: POSIX Extended Regular Expression engine
+
+Note: we use the grep command to use the either BRE or ERE.
+
+
+# grep Command Usages
+----------------------
+
+- A typical usage of the grep command is basically to supply a filename so that each line in the file processed using the grep command using the pattern that is provided as an option.
+
+1. default engine: BRE
+grep `pattern` filename
+command | grep `pattern`
+
+2. switch to ERE :
+egrep `pattern` fileaname
+grep -E `pattern` filename
+
+# Special characters(BRE & ERE)
+--------------------------------
+
+. : any single character except null or newline
+* : zero or more of the precding character/ Expression
+[] : any of the enclosed characters; hypen(-) indicates character range
+^ : anhor for beginning of line or negatation of enclosed characters. If this occur within the sqaure brackets, it indicates that the list of characters in the sqaure brackets should not be matched.
+$ : anhor for end of line
+\ : escape special characters  
+
+# Special characters(BRE)
+--------------------------------
+- \{n,m\} : Range of occurances of preceding pattern at least n and utmost m times.
+- \( \) : grouping of regular expressions
+
+# Special characters(ERE)
+--------------------------------
+
+- Note: In ERE, backslash is not require.
+{n,m} : range of occurances of preceding pattern at lest n and utmost m times.
+() : for grouping patterns
++ : one or more of preceding character/expression
+? : zero or one of preceding character/expression
+| : logical OR over the patterns
+
+# Character classes
+--------------------
+- these are define so that you could match those character classes without having to specify the range of those characters.
+
+[[:print:]] : printable
+[[:alnum:]] : alphanumeric
+[[:alpha:]] : alphabetic
+[[:lower:]] : lower case
+[[:upper:]] : upper case
+[[:digit:]] : decimal
+[[:blank:]] : space/tab
+[[:space:]] : whitespace
+[[:punct:]] : punctuation
+[[:xdigit:]] : hexadecimal
+[[:graph:]] : non-space
+[[:cntrl:]] : control characters
+
+# Backreferences
+----------------
+
+- When we have any grouping that is done using the parathesis then such a match would also be possible to be referred and the backrefrences are availiable in 9 different ways.
+- \1 through \9
+- \n matches whatever was matched by the earlier parathesized subexprerssion
+- A line with two occurances of hello will be matched using :
+   \(hello\)./*\1
+
+
+# BRE operator precedence
+-------------------------
+
+HIGHEST
+
+[..] [==] [::] char collation
+\metachar
+[] bracket expansion
+\( \) \n subexprerssion and backrefrences
+* \{ \} repition of preceding single char regex
+concatenation
+^ $ anchors
+
+LOWEST
+
+
+# ERE operator precedence
+-------------------------
+
+HIGHEST
+
+[..] [==] [::] char collation
+\metachar
+[] bracket expansion
+() grouping
+* + ? {} repition of preceding single char regex
+concatenation
+^ $ anchors
+| alternation
+
+LOWEST

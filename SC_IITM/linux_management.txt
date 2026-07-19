@@ -1,0 +1,46 @@
+Intorduction t to Linux shell
+--------------------------------
+
+- sleep <time>
+- coproc: Create a coprocess named NAME. It execute command async with the standard output and standard input of the command connected via a pipe to file.
+- ps --forest: this show graphically how those processes are listed under bash because bash is the parent processes.
+  PID TTY          TIME CMD
+    164 pts/0    00:00:00 bash # parent process
+    606 pts/0    00:00:00  \_ sleep # process 1
+    617 pts/0    00:00:00  \_ ps # process 2
+
+
+- kill -9 <id of process> : This help you kill the background task when you know the process id of the task.
+- sleep <time> &(ampersent): this help you to run taks in background without coprocess.
+- fg: this bring background task into foreground and terminal not accessible until that cmd not finish.
+- jobs: this cmd show all commands who run in background.
+   ! [1]+  Running                 coproc COPROC sleep 30 &
+
+- top: this is used to check which process occupy how much space.
+- type <command-name> : it tell which you of command we are dealing with either shell or bash.
+- echo $- : ?
+   ! himBHs --- output
+
+- bash -c "echo \$-" : ?
+- echo $$  or bash -c "echo \$$": this return a PID(process ID) number of shell in which we are currently.
+- history: this command help you know about the cmd which ran previously.
+   !  1  sudo apt-get install redis-server
+      2  sudo apt-get update
+      3  sudo apt-get install redis-server
+      4  redis-server --version
+      5  redis-server
+
+    - !2: this return the date, time, day on which this cmd run.
+
+
+# Base expansions
+- echo {a..z}: this expand letter from a to z.
+   ! echo {1..10}
+   ! echo {a..z}{1..10} : this give the all combinations.
+
+- echo *: this give all folders and file inside a directory.
+- echo D*: this give all folder and files whose first letter starts from D.
+   ! echo Do* : this give all folder and files whose first letter  and second letter starts from Do.
+- echo $: ??
+- echo $? : this gives the return code which previous commands have.
+- ps -e : gives all processes are running in a system.

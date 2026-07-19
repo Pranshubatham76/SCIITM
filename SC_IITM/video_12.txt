@@ -1,0 +1,178 @@
+# Linux Process Management
+===========================
+
+- sleep: this is basically delay the task.
+
+ex:
+sleep 2 : when you execute this command then your cmd prompt sleep till 2sec.
+
+- coproc: it's a command to help you run a task in a background and when it done it's job then show the output on the screen but it not block the access of the cmd prompt. This is a shell keyword means this feature is provided by the shell.
+- ps: this command it list all the processes running  the backgorund.
+
+    PID TTY          TIME CMD
+    182 pts/0    00:00:00 bash
+    770 pts/0    00:00:00 sleep
+    780 pts/0    00:00:00 ps
+
+PID: it denotes the processes ID
+
+- kill : this is the command which is used to kill the processes by it's process ID.
+pranshu@PranshuBatham:~$ kill -9 770
+pranshu@PranshuBatham:~$ ps
+    PID TTY          TIME CMD
+    182 pts/0    00:00:00 bash
+    783 pts/0    00:00:00 ps
+[1]+  Killed                  coproc COPROC sleep 30
+
+As you can see `coproc sleep 30` command is killed.
+
+- if want you run any task in the background then after the command put ambersand(&) sign.
+
+ex: sleep 30 &
+
+- if you want to bring back your command in foreground then write `fg`.
+ex: fg : it'll bring back the all backgorund task into foreground.
+
+- `jobs` is the command which tell all processes run the background. This is a shell command.
+ex:
+[1]-  Running                 coproc COPROC sleep 30 &
+[2]+  Running                 sleep 30 &
+
+- top: this command list down all the processes running in your system and how much CPU they use.
+ex:
+top - 16:03:18 up 35 min,  1 user,  load average: 0.10, 0.05, 0.04
+Tasks:  29 total,   1 running,  28 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.1 sy,  0.0 ni, 99.9 id,  0.0 wa,  0.0 hi,  0.0 si,
+MiB Mem :   3789.2 total,   3347.2 free,    361.7 used,    153.6 buff/c
+MiB Swap:   1024.0 total,   1024.0 free,      0.0 used.   3427.6 avail 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ 
+      1 root      20   0   21748  12780   9452 S   0.0   0.3   0:00.81 
+      2 root      20   0    3120   2048   2048 S   0.0   0.1   0:00.03 
+      9 root      20   0    3120   1792   1792 S   0.0   0.0   0:00.00 
+    108 root      19  -1   66752  17128  16104 S   0.0   0.4   0:00.20 
+    169 root      20   0   25188   6272   4864 S   0.0   0.2   0:00.28 
+    180 root      20   0    3136    896    768 S   0.0   0.0   0:00.00 
+    181 root      20   0    3136   1160   1024 S   0.0   0.0   0:00.18 
+    182 pranshu   20   0    6332   5248   3456 S   0.0   0.1   0:00.10 
+    183 root      20   0    6692   4352   3712 S   0.0   0.1   0:00.01 
+    286 systemd+  20   0   21460  12544  10496 S   0.0   0.3   0:00.08 
+    287 systemd+  20   0   91028   7680   6784 S   0.0   0.2   0:00.24 
+    327 root      20   0    4236   2560   2432 S   0.0   0.1   0:00.01 
+    328 message+  20   0    9624   4864   4480 S   0.0   0.1   0:00.03 
+    337 redis     20   0   62356  13184  10368 S   0.0   0.3   0:03.91 
+    342 root      20   0   17968   8448   7680 S   0.0   0.2   0:00.04 
+    347 root      20   0    3160   2048   1920 S   0.0   0.1   0:00.00 
+    352 root      20   0    3116   1920   1792 S   0.0   0.0   0:00.00 
+    353 syslog    20   0  222508   5632   4480 S   0.0   0.1   0:00.03 
+    372 root      20   0  107024  22784  13440 S   0.0   0.6   0:00.09 
+    382 root      20   0   11160   1588    640 S   0.0   0.0   0:00.00 
+    383 www-data  20   0   12884   4276   3072 S   0.0   0.1   0:00.00 
+    384 www-data  20   0   12884   4276   3072 S   0.0   0.1   0:00.00 
+    385 www-data  20   0   12884   4276   3072 S   0.0   0.1   0:00.00 
+    386 www-data  20   0   12884   4148   2944 S   0.0   0.1   0:00.00 
+    547 pranshu   20   0   20320  11008   9088 S   0.0   0.3   0:00.09 
+    548 pranshu   20   0   21152   3516   1792 S   0.0   0.1   0:00.00 
+    569 pranshu   20   0    6072   5120   3584 S   0.0   0.1   0:00.01 
+    
+- ctrl+Z is the command which suspended the task but not terminate, it still running the backgorund.
+
+Question: What is shell variable $-?
+- it tells you a lot more about the capabilites of shell that is currently running. So, depending upon the options you give to the shell; while launching it its capabilites can be limited or expanded.
+
+Ex: 
+pranshu@PranshuBatham:~$ echo $-
+himBHs : it's just the list of flags that are turned on in your bash session, see `set -o` command.
+
+pranshu@PranshuBatham:~$ set -o
+allexport       off
+"braceexpand     on" : B
+"emacs           on" 
+errexit         off
+errtrace        off
+functrace       off
+"hashall         on" : h
+"histexpand      on" : H
+"history         on"
+ignoreeof       off
+"interactive-comments    on" : i
+keyword         off
+"monitor         on" : m
+noclobber       off
+noexec          off
+noglob          off
+nolog           off
+notify          off
+nounset         off
+onecmd          off
+physical        off
+pipefail        off
+posix           off
+privileged      off
+verbose         off
+vi              off
+xtrace          off
+
+
+- run the bash shell into less flags:
+ex: bash -c "echo \$-" : hBc
+ 
+what is echo $$?
+
+
+# Bash shell Flags
+
+1. History
+- history is one of the flag which turn on when we use the bash shell. 
+- This command is used to check the history of the commands you run till now.
+-
+ex:
+pranshu@PranshuBatham:~$ history
+    1  sudo apt-get install redis-server
+    2  sudo apt-get update
+    3  sudo apt-get install redis-server
+    4  redis-server --version
+    5  redis-server
+    6  redis-cli ping
+    7  redis --version
+    8  redis-server
+    9  redis server
+   10  redis --version
+   11  redis
+   12  clwar
+   13  clear
+   14  redis --start
+   ETC....
+
+- !<ID> : this help you to run that command again.
+- !489 [CORRECT] , ! 489 [INCORRECT]
+
+2. Bracexpansion
+
+EX:
+echo {a..n} : a b c d e f g h i j k l m n
+echo {A..V}{x..z}: Ax Ay Az Bx By Bz Cx Cy Cz Dx Dy Dz Ex Ey Ez Fx Fy Fz Gx Gy Gz Hx Hy Hz Ix Iy Iz Jx Jy Jz Kx Ky Kz Lx Ly Lz Mx My Mz Nx Ny Nz Ox Oy Oz Px Py Pz Qx Qy Qz Rx Ry Rz Sx Sy Sz Tx Ty Tz Ux Uy Uz Vx Vy Vz
+echo * : this gives you all the files&folder present in the current directory.
+echo D* : this gives you all files&folders startswith D.
+echo *.txt : all files endswith .txt
+echo f*{1..3} : all files&folders startswith f and endswith either 1,2,3.
+echo hello ; word : this raise an error `word` is not found because there is no command word.
+echo hello ; ls : this'll first print the hello then list all the files and folders.
+echo hello ls : same command
+
+3. Exist codes and written codes
+- echo $? : this'll give the integer between 0-255 which indicate the written code of the previously executed command.
+- if it was 0, it would mean that the previous command was sucessful
+- if there was an error in previous command then it would have a value from 1-255 depending upon what type of an error that is.
+
+ex:
+pranshu@PranshuBatham:~$ ls /blah
+ls: cannot access '/blah': No such file or directory
+pranshu@PranshuBatham:~$ echo $?
+2 : this indicate our previous command is raise an error.
+
+1: this is for permission denied.
+126: command has failed because the file could not be executed.
+127: this is reserved for situations when the file is not found.
+130: this is reserved where you have interruped the process by pressing ctrl+C.
+137: reserved for processed that were killed not by pressing ctrl+C in the same shell but by sending the -9 option to kill from another shell.

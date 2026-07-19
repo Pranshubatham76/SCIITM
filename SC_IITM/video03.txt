@@ -1,0 +1,132 @@
+# Simple commands in Linux - 1
+-------------------------------
+
+- date : date and time
+- cal or ncal : calender of a month. Both command gives the calender but in different format
+- free : memory statistics
+- groups : Groups to which user belongs
+- file : what type of a file it is?
+
+question: what is `swap` memory?
+
+# Typical output of ls-l
+-------------------------
+
+-> lrwxrwxrwx   1 root root  234234   7 Apr 22  2024 bin -> usr/bin 
+
+- l : denotes the file type
+- rwx : denotes the owner permissions
+- rwx : group permissions
+- rwx : denotes the others permissions
+- 1 : denote the number of hard links
+- root : denote the owner
+- root : denote the group
+- 234234 : denote the size
+- 7 Apr 22  2024 : last modification
+- bin -> usr/bin  : file name
+
+# File Types
+-------------
+
+- : Denotes the regular file. e.g. script, text, other executable file
+d : directory
+l : symbolic link
+c : character file : it would be terminal typically
+b : block file : it would be a the hard disk
+s : socket file : it's actually a process that is actually running behind, you can have two way communication with the particular file which means that a network deive would open a socket and listen to the incoming connection and we also be able to send out the data a two communication is possible and it would be actually a process that is doing this activity behind it's not actually a static file.
+p : named file : it means there is a process behind which is acting to communication and it would be a one way communication and you could actually see that you can't send the data but you could actually read the data that is output by the particular process.
+
+
+Note: We generally not mess with character and block file unless we don't know the reason.
+
+# Hard link : Inode
+--------------------
+
+- ls -i <name> : An entry in the filesystem table about the location in storage media and it'll be unique for every unique file.
+- if there are multiple entries in the file system that has the same inode it means they are on hard links.
+
+# Permission String
+-------------------
+
+7 - rwx
+6 - rw-
+5 - r-x
+4 - r--
+1 - x--
+
+
+                     rwxr-xr-x --> We can reprensent this string into integers like 755
+
+                - rwx : Owner Permissions --> x: executable permission, r: read permission, w: writable permission
+                - r-x : Group permissions
+                - r-x : Other permissions
+
+
+- mkdir <name of the file> : it help to create an folder
+- chmod <from whom you want to take permission> <character for removing or adding> <permission character> <name of the file/folder> : It help you to remove the particular permissions from your file/folder for your groups. 
+
+    # Person permission
+    ! g : for Groups
+    ! o : for others
+    ! u : for users
+
+    # Permission character
+    ! x : for executable
+    ! w: for write
+    ! r: for read
+
+    # Removing/adding
+    ! - : for removing
+    ! + : for adding
+
+    ---> ex: chmod g-w level1 : it remove the write permission from the level1 folder for group.
+
+- touch <name of the file> : It will used for chaging the time stamp of the file but if file doesn't exist then it'll create the file.
+
+
+- cp <old file name> <new file name> : It is used for copy one file and here with copying we give new name to the copied file.
+
+
+- mv <name of the file> <location where you want to move> : It used for moving one file from one location to another location.
+
+- mv <name of the old file> <name of the new file> : It also used for renaming the file.
+
+- rm <name of the file> : It is used for removing the file.
+- alias : Used for giving the alias
+- whoami : It tells us who you are ? a normal user or root user
+- file <name of a file or directory name> : This command tell you what type of particular file, is it wheather text, binary, character file?
+ex: 
+- mv file1 "file one" --> create a new file
+- chmod 700 file one --> changing the permission of file but it is wrong because prevously for giving the space we use the quotes so file will be saved as 'file one'. 
+- chmod 700 'file one' --> correct way
+
+# Hard link : 28:27
+------------
+
+-> drwxr-x--- 6 hp hp 4096 Jan  5 14:34 hp
+
+- 6 : denotes the number of hard links
+
+After command : ls -li 
+
+- 688 drwxr-x--- 6 hp hp 4096 Jan  5 14:34 hp
+- 688 : inode number
+
+Note: As the number of sub-directories increases, hard link also increases.
+Note: Those are regular file who have 1 hard link
+
+- less <name of the file> : It is used to read the text file page by page and you'll come out by pressing q.
+
+- -rw-r--r--   1 root      root                  0 Jan  1 14:25 alternatives.log
+    ! Since this file is owned by root user so ordinary person can't change the permissions of this file.
+
+- drwxr-x---   2 root      adm                4096 Jan  1 14:25 unattended-upgrades
+   ! In this, ordinary user can not have any permission
+   ! So, we can't enter in this directory through cd.
+   ! We can't update it's permission through chmod.
+
+
+
+- file <name of file> : this tell the type of the file.
+
+

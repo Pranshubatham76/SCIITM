@@ -1,0 +1,54 @@
+- we have two types of editor
+   ! nano
+   ! pico
+- Both editors nano and pico are same.
+
+- readlink -f <name of path> : this command help you to read the link(symbolic link) so you don't need to trace each link one by one.
+# How to start
+
+
+# Working with nano editor
+===========================
+
+Nano commands: https://www.nano-editor.org/dist/latest/cheatsheet.html
+- nano <name of the file>
+- cltr + o : after writing the content which override the current content, then enter.
+- cltr + x: for coming out from the file.
+-  
+# Working with vi editor
+------------------------
+
+- cheatsheet : https://www.atmos.albany.edu/daes/atmclasses/atm350/vi_cheat_sheet.pdf
+# Modes in vi
+
+- command Mode: Esc
+- insert Mode: i, o, a, I, O, A
+- ex Mode: :
+
+- :w : write out
+- :x : write out and quit
+- :wq : write out and quit
+- :q : quit(if write out is over)
+- :q! : ignore changes and quit
+
+# How to move in vi
+====================
+
+k : up arrow
+h : backspace left-arrow
+l : space right-arrow
+j : return down arrow
+
+NOTE: Above movement is only for command mode, changes in mode change the usage.
+
+# Working with emacs editor
+============================
+
+In this every command lies under either :
+  1. ctrl+x - C-x 
+  2. alt+x - M-x
+
+C-x C-c : for coming out from the emac editor
+C-z : for exiting emac but keep it running
+C-x C-s : save buffer to file
+

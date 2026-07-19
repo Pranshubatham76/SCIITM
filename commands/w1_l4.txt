@@ -1,0 +1,30 @@
+# how to browse any command
+============================
+
+# Creation of links
+====================
+
+# SOFT Link
+- ln is used for making the Links
+- -s use as an argument to create an symbolic link
+
+- pranshu@PranshuBatham:~$ ln -s file1 file2
+  ! lrwxrwxrwx  1 pranshu pranshu     5 Jun 10 06:34 file2 -> file1
+  ! file2 is the destination
+  ! file1 is the source
+  
+- Both file1 and file 2 have different inode number but file2 is the shortcut for file1.
+
+4154 -rw-r--r--  1 pranshu pranshu     0 Jun 10 06:33 file1
+13129 lrwxrwxrwx  1 pranshu pranshu     5 Jun 10 06:34 file2 -> file1
+
+
+# HARD Link
+
+- ln file1 file3 
+- this makes inode number same for both file1 and file3
+
+ 4154 -rw-r--r--  2 pranshu pranshu     0 Jun 10 06:33 file1
+ 4154 -rw-r--r--  2 pranshu pranshu     0 Jun 10 06:33 file3
+
+ 
